@@ -31,9 +31,16 @@ button { background: #ffc947; border: none; padding: 15px 35px; border-radius: 1
 </div>
 
 <br>
-<button>Get My Website Now</button>
+<button onclick="orderNow()">Get My Website Now</button>
 <br><br>
 <p>By Kumeshen Duncan Nadesan - Durban, SA 🇿🇦</p>
 
+<script>
+function orderNow() {
+  let msg = "Hi Kumeshen, I want a website for my business! I saw your R999 launch offer.";
+  let phone = "27694673884";
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg));
+}
+</script>
 </body>
 </html>
