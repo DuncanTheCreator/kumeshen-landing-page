@@ -123,3 +123,38 @@ WhatsApp: 069 467 3884<br>
 </div>
 <a class="float" id="waFloat" href="https://wa.me/27694673884?text=Hi%20Kumeshen!%20I%20want%20a%20website%20for%20R999">💬 WhatsApp Me</a>
 <script>
+document.getElementById('quoteForm').addEventListener('submit',function(e){
+e.preventDefault();
+var t="Hi Kumeshen! I want a website.\n\nName: "+document.getElementById('fname').value+" "+document.getElementById('sname').value+"\nMy Number: "+document.getElementById('phone').value+"\nBusiness: "+document.getElementById('business').value+"\nWhat I want: "+document.getElementById('details').value;
+window.open("https://wa.me/27694673884?text="+encodeURIComponent(t),"_blank");
+});
+
+var btn=document.getElementById('waFloat');
+var dragging=false, moved=false, sX=0, sY=0, sL=0, sT=0;
+
+btn.addEventListener('pointerdown', function(e){
+dragging=true; moved=false;
+sX=e.clientX; sY=e.clientY;
+var r=btn.getBoundingClientRect();
+sL=r.left; sT=r.top;
+btn.style.right='auto'; btn.style.bottom='auto';
+btn.style.left=sL+'px'; btn.style.top=sT+'px';
+btn.setPointerCapture(e.pointerId);
+});
+
+btn.addEventListener('pointermove', function(e){
+if(!dragging) return;
+var dx=e.clientX-sX, dy=e.clientY-sY;
+if(Math.abs(dx)>6 || Math.abs(dy)>6) moved=true;
+if(moved){
+btn.style.left=Math.max(0,Math.min(window.innerWidth-btn.offsetWidth, sL+dx))+'px';
+btn.style.top=Math.max(0,Math.min(window.innerHeight-btn.offsetHeight, sT+dy))+'px';
+}
+});
+
+btn.addEventListener('pointerup', function(){ dragging=false; });
+
+btn.addEventListener('click', function(e){
+if(moved){ e.preventDefault(); e.stopPropagation(); }
+});
+</script>
